@@ -1,0 +1,7 @@
+node_modules/
+quadros/
+saida/
+audio/*.wav
+# feitos a partir dos prints do perfil (tem fotos de pessoas): gerar com ferramentas/montar_perfil.py
+assets/perfil.png
+assets/nav.png

@@ -1,0 +1,16 @@
+{
+  "name": "bymac-alphaville-motion",
+  "version": "1.0.0",
+  "private": true,
+  "scripts": {
+    "preview": "node render.js still",
+    "render": "node render.js full && bash montar.sh"
+  },
+  "dependencies": {
+    "@fontsource-variable/geist": "^5.2.8",
+    "@fontsource-variable/orbitron": "^6.0.0",
+    "@fontsource/instrument-serif": "^5.2.8",
+    "sharp": "^0.34.5",
+    "three": "^0.180.0"
+  }
+}
