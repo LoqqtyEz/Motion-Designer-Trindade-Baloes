@@ -12,3 +12,5 @@ __pycache__/
 *.pem
 *.key
 .DS_Store
+convite-motion/audio/eventos.json
+convite-motion/ferramentas/out3d/
