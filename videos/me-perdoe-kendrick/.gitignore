@@ -1,0 +1,6 @@
+node_modules/
+quadros/
+previa/
+audio/*.wav
+# fotos do artista: ficam fora do repositorio publico
+assets/niink_*

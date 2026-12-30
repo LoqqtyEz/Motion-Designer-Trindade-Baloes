@@ -1,0 +1,14 @@
+{
+  "name": "me-perdoe-kendrick",
+  "version": "1.0.0",
+  "private": true,
+  "scripts": {
+    "preview": "node render.js still 1.5,6,12,20,30,38",
+    "render": "node render.js full quadros && bash montar.sh"
+  },
+  "dependencies": {
+    "@fontsource-variable/instrument-sans": "^6.0.0",
+    "lucide-static": "^1.97.0",
+    "three": "^0.188.0"
+  }
+}

@@ -1,0 +1,29 @@
+<!doctype html><meta charset=utf8>
+<script type=importmap>{"imports":{"three":"/node_modules/three/build/three.module.js"}}</script>
+<style>
+@font-face{font-family:Sans;font-weight:400 700;src:url(/node_modules/@fontsource-variable/instrument-sans/files/instrument-sans-latin-wght-normal.woff2)}
+*{margin:0;box-sizing:border-box}
+:root{--tinta:#18110a;--amb:#FF9F1A;--ouro:#FFC45E;--creme:#FFF3E0;--gelo:#8FC2FF}
+body{width:1080px;height:1920px;overflow:hidden;background:#0b0704;font-family:Sans;color:var(--tinta)}
+canvas,.camada{position:absolute;left:0;top:0;width:1080px;height:1920px}
+#seda{z-index:0}#cidade{z-index:1;display:none}#cglow{z-index:2;mix-blend-mode:screen;display:none}#palco{z-index:5}#oglow{z-index:6;mix-blend-mode:screen}#obj{z-index:7}#frente{z-index:8}#fx{z-index:9}#clarao{z-index:20;background:#fff6e8;opacity:0}
+.camada{pointer-events:none}
+.cena{position:absolute;inset:0;display:none;transform-origin:50% 50%}.mundo{position:absolute;inset:0;transform-origin:50% 50%}
+.escura{color:#fff}
+.abs{position:absolute}
+.linha{position:absolute;left:0;width:1080px;text-align:center;white-space:nowrap;font-weight:580;letter-spacing:-.052em;line-height:1}
+.linha>i{display:inline-block;font-style:normal;position:relative}
+.pal{display:inline-block;white-space:pre}.pal b{display:inline-block;font-weight:inherit;transform-origin:50% 88%;padding:.14em .08em .2em;margin:-.14em -.08em -.2em}
+.vidro{position:absolute;border-radius:999px;background:linear-gradient(180deg,rgba(255,247,235,.42),rgba(255,226,186,.16) 48%,rgba(255,214,160,.30));backdrop-filter:blur(16px) saturate(1.25);box-shadow:inset 0 0 0 2.5px rgba(255,236,206,.62),inset 0 12px 22px rgba(255,255,255,.38),inset 0 -16px 28px rgba(255,170,70,.30),0 0 70px rgba(255,158,40,.34),0 30px 60px rgba(0,0,0,.34)}
+.vidro.esc{background:linear-gradient(180deg,rgba(70,46,24,.72),rgba(24,14,7,.78));box-shadow:inset 0 0 0 2px rgba(255,210,150,.26),inset 0 10px 20px rgba(255,220,170,.10),0 22px 50px rgba(0,0,0,.45)}
+.vidro.clr{background:linear-gradient(180deg,#fff,#fff8ee);box-shadow:inset 0 0 0 2px #fff,0 26px 70px rgba(214,132,30,.28),0 4px 14px rgba(160,90,10,.12)}
+.bola{border-radius:50%;background:radial-gradient(circle at 34% 24%,rgba(255,255,255,.5),rgba(255,255,255,0) 32%),radial-gradient(circle at 50% 50%,rgba(255,170,60,.10) 40%,rgba(255,170,60,.42) 82%,rgba(255,226,180,.8) 98%);backdrop-filter:blur(10px);box-shadow:inset 0 0 0 3px rgba(255,235,205,.75),inset 0 -20px 60px rgba(255,150,30,.55),0 0 110px rgba(255,150,30,.5)}
+.bola.fria{background:radial-gradient(circle at 34% 24%,rgba(255,255,255,.5),rgba(255,255,255,0) 32%),radial-gradient(circle at 50% 50%,rgba(70,140,255,.10) 40%,rgba(80,150,255,.42) 82%,rgba(205,228,255,.8) 98%);box-shadow:inset 0 0 0 3px rgba(210,230,255,.75),inset 0 -20px 60px rgba(50,120,255,.55),0 0 110px rgba(60,130,255,.5)}
+.balao{position:absolute;padding:30px 44px 34px;border-radius:52px 52px 14px 52px;background:linear-gradient(180deg,#ffb545,#ff8f0e);color:#fff;font-weight:600;font-size:58px;letter-spacing:-.04em;white-space:nowrap;box-shadow:inset 0 3px 0 rgba(255,255,255,.45),0 24px 60px rgba(255,140,10,.45)}
+.mini{font-weight:560;font-size:34px;letter-spacing:-.02em;white-space:nowrap}
+.fonte{position:absolute;left:0;width:1080px;text-align:center;font-size:28px;font-weight:500;letter-spacing:-.01em;opacity:.5}
+svg.ic{display:block;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;overflow:visible}
+</style>
+<canvas id=seda width=720 height=1280></canvas><canvas id=cidade width=864 height=1536></canvas><canvas id=cglow width=270 height=480></canvas>
+<div id=palco class=camada></div><canvas id=oglow width=270 height=480></canvas><canvas id=obj width=1080 height=1920></canvas><div id=frente class=camada></div><canvas id=fx width=1080 height=1920></canvas><div id=clarao class=camada></div>
+<script type=module src=cenas.js></script>
