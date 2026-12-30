@@ -15,6 +15,8 @@ npm run render                  # renderiza e grava em saida/
 
 `npm run preview` salva só alguns quadros em `previa/`.
 
+Há um segundo estilo, com legenda neon palavra por palavra, em [`estilo-neon/`](estilo-neon/README.md).
+
 ## Onde fica cada coisa
 
 - `src/main.js`: as 13 cenas, os textos e a animação. O @ é a constante `HANDLE`.
