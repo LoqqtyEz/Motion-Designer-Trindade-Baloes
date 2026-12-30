@@ -1,0 +1,14 @@
+node_modules/
+quadros/
+previa/
+previa.png
+saida/
+audio/*.wav
+audio/*.npy
+fontes/print_perfil.jpg
+rv/
+__pycache__/
+.env*
+*.pem
+*.key
+.DS_Store
