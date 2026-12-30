@@ -4,7 +4,13 @@ import os;os.chdir(os.path.dirname(os.path.abspath(__file__)))
 import json,wave,numpy as np
 from scipy.signal import butter,sosfilt,fftconvolve,stft,istft
 from scipy.ndimage import maximum_filter1d,uniform_filter1d
-C=json.load(open('cues.json'));SR=48000;D=C['dur'];N=int(D*SR);rs=np.random.RandomState(7)
+C=json.load(open('cues.json'));SR=48000
+# passa os tempos da animacao para os do video (trechos esticados em C['segura'], ver src/main.js)
+xa,xv,ex=[0.],[0.],0.
+for a,b,n in C.pop('segura'):
+    u=np.linspace(0,1,200);L=(b-a)/30;M=L+n/30;xa+=list(a/30+L*(3*u*u-2*u**3)+M*(2*u**3-3*u*u+u));xv+=list(a/30+ex+M*u);ex+=n/30
+xa+=[xa[-1]+99];xv+=[xv[-1]+99];C={k:float(np.interp(v,xa,xv)) for k,v in C.items()}
+D=C['dur'];N=int(D*SR);rs=np.random.RandomState(7)
 K=dict(click=C['para']-.16,hit=C['tudo']+.10,s3=C['novo']-.22,s4=C['bymac']-.34,s5=C['iphone']-.24,s6=C['tudo2']-.24,s7=C['com']-.22,s8=C['o']-.20,pop=C['site']-.06,s9=C['clica']-.30,clk=C['clica']+.24,logo=C['logo'])
 E5=[K['s5'],C['macbook']-.24,C['ipad']-.24,C['watch']-.24,K['s6']]
 tt=lambda d:np.arange(int(d*SR))/SR
@@ -64,7 +70,9 @@ B=.5;g0=K['s5']-np.ceil(K['s5']/B)*B
 beat=lambda a,b,s=1.:[x for x in np.arange(g0,D,B*s) if a-1e-3<=x<b-1e-3]
 Fm=[53,56,60,63];Db=[49,56,61,65];Ab=[51,56,60,63];Eb=[51,55,58,65]
 prog=[Fm,Db,Ab,Eb];roots=[29,25,32,27]
-def bar(t):return int(np.floor((t-g0)/(4*B)+1e-6))%4
+EX=int(round(ex/B))  # batidas a mais: depois do s8 o compasso recomeca a contar no mesmo ponto
+conta=lambda t:int(round((t-g0)/B*4))/4-(EX if t>=K['s8']-.01 else 0)
+def bar(t):return int(np.floor(conta(t)/4+1e-6))%4
 # pad de fundo do gancho com filtro abrindo
 u=chord([m+12 for m in Fm],K['click']+.05,500,900,.4,.02);put('mus',0,u*(np.linspace(.35,1,len(u))[:,None]),.5)
 for i,t in enumerate(np.arange(.0,K['click']-.05,.25)):put('mus',t,pluck([77,80,84,87,84,80][i%6]),.085,.4*(-1)**i)
@@ -72,12 +80,15 @@ put('sfx',K['click']-.85,riser(.85),.42)
 # silencio curto no "para tudo", depois o groove
 for a,b,full in((K['s3'],K['s4'],0),(K['s4'],K['s5'],1),(K['s5'],K['s6'],2),(K['s6'],K['s7'],2),(K['s7'],K['s8'],1),(K['s8'],K['s9'],1),(K['logo'],D-1.9,2)):
     for t in beat(a,b):
-        k=int(round((t-g0)/B))
+        k=int(round(conta(t)))
+        if a==K['s7'] and t>=b-B*EX-.01:                     # batida extra: respiro com virada curta
+            for q in(0,.25,.375):put('drm',t+q,clap(),.16+.3*q)
+            continue
         if full==2 or (full==1 and k%2==0) or (full==0 and k%4==0):put('drm',t,kick(),.80)
         if full and k%2==1:put('drm',t,clap(),.36)
         put('bas',t+(.25 if full==2 else 0),bass(roots[bar(t)]+(12 if full==2 and k%4==3 else 0),.22 if full==2 else .46),.40)
         if k%4==0 or t-a<B:
-            put('mus',t,chord([m+12 for m in prog[bar(t)]],min(4*B-((t-g0)%(4*B)),b-t)+.05,900 if full<2 else 1500,3200 if full==2 else 1800,.015),.40 if full==2 else .34)
+            put('mus',t,chord([m+12 for m in prog[bar(t)]],min(4*B-(conta(t)*B)%(4*B),b-t)+.05,900 if full<2 else 1500,3200 if full==2 else 1800,.015),.40 if full==2 else .34)
     for i,t in enumerate(beat(a,b,.25)):
         if full:put('drm',t,hat(.045 if i%4==2 else .018),.13 if i%4==2 else .055,.25*(-1)**i)
         c=prog[bar(t)]
@@ -103,8 +114,8 @@ s(K['hit'],boom(2.6,33),1.15);s(K['hit'],clap(),.6);s(K['hit']+.02,shimmer(.7,[6
 t=tt(.5);s(K['hit']+.02,np.sin(2*np.pi*(90*t+6*np.sin(2*np.pi*13*t)*np.exp(-t*6)))*np.exp(-t*8),.30)      # mola (squash)
 s(K['s3']-.12,whoosh(.45,400,4200,.5,7),.45);s(K['s3']+.10,bubble(260,.22),.40)
 s(C['semi']-.22,whip(.46,8),.60,np.linspace(-.6,.6,int(.46*SR)));s(C['semi']+.10,click(),.45,.4);s(C['semi']+.12,bell(84,.8),.10,.3)
-s(K['s4']-.30,whoosh(.52,300,6500,.60,10),.70);s(K['s4']+.02,boom(1.8,40),.70)
-t=tt(.62);hum=flt(2*((58*t*(1+t*.6))%1)-1,180,3800)*np.sin(np.pi*np.clip(t/.62,0,1))**.7;s(K['s4']+.04,hum*(.6+.4*np.sign(np.sin(2*np.pi*31*t))),.13)   # LED ligando
+s(K['s4']-.30,whoosh(.52,300,6500,.60,10),.70);s(K['s4']-.02,boom(1.8,40),.58)
+t=tt(.62);hum=flt(2*((58*t*(1+t*.6))%1)-1,180,3800)*np.sin(np.pi*np.clip(t/.62,0,1))**.7;s(K['s4']+.04,hum*(.6+.4*np.sign(np.sin(2*np.pi*31*t))),.08)   # LED ligando
 for i in range(16):s(K['s4']+.05+i*.034,tick(1500+i*170),.075,-.8+i*.105)
 for i in range(5):s(C['bymac']-.04+i*.083,tick(2100+i*90),.12,-.3+i*.1)
 for i in range(10):s(C['alpha']-.04+i*.055,tick(2300+i*60),.09,-.3+i*.07)
@@ -135,7 +146,7 @@ for i in range(3):s(K['logo']+.30+i*.07,whoosh(.4,260,2200,.6,29+i),.20,[-.4,0,.
 # ---------- mixagem ----------
 w=wave.open('voz.wav');v=np.frombuffer(w.readframes(w.getnframes()),'<i2')/32768;assert w.getframerate()==SR and w.getnchannels()==1
 v=np.pad(v,(0,max(0,N-len(v))))[:N];v=flt(v,85)
-v=v+.38*flt(v,2800,6200)+.16*flt(v,8000)                       # presenca e ar
+v=v+.18*flt(v,2800,6200)+.24*flt(v,8000)                       # presenca e ar
 def comp(x,th,ratio,at,rl):
     e=np.sqrt(uniform_filter1d(x**2,int(.012*SR))+1e-12);g=np.where(e>th,(e/th)**(1/ratio-1),1.);a=np.exp(-1/(rl*SR/64));o=[];q=1.
     for z in g[::64]:q=min(z,q*a+z*(1-a)) if z<q else q*a+z*(1-a);o.append(q)
@@ -156,6 +167,6 @@ V=rev(np.stack([v,v],1),.045)
 def grava(n,m):
     m=m*fade;m=np.tanh(m*.95)/np.tanh(.95);m*=.94/abs(m).max();o=wave.open(n,'w');o.setnchannels(2);o.setsampwidth(2);o.setframerate(SR);o.writeframes((m*32767).astype('<i2').tobytes())
 bed=mus*.62*duck(.52)+bas*.42*duck(.25)+bus['drm']*.46*duck(.30);fx=sfx*.64*duck(.28)
-grava('mix.wav',V*.98+bed+fx);grava('mix_sem_musica.wav',V*.98+fx)
+grava('mix.wav',V*.88+bed+fx);grava('mix_sem_musica.wav',V*.88+fx)
 rms=lambda x:20*np.log10(np.sqrt((x**2).mean())+1e-9);on=env>.5
-print('voz %.1f dB | musica sob a voz %.1f dB | sfx sob a voz %.1f dB'%(rms(V[on]*.98),rms(bed[on]),rms(fx[on])))
+print('voz %.1f dB | musica sob a voz %.1f dB | sfx sob a voz %.1f dB'%(rms(V[on]*.88),rms(bed[on]),rms(fx[on])))

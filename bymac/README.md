@@ -1,6 +1,6 @@
 # ByMac Alphaville: vídeo de motion design
 
-Reels vertical de 24 s (1080x1920, 30 fps) para o perfil @bymacalphaville.
+Reels vertical de 24,5 s (1080x1920, 30 fps) para o perfil @bymacalphaville.
 
 ## Como gerar
 
@@ -18,7 +18,7 @@ npm run render                  # renderiza os quadros e grava em saida/
 
 ## Onde fica cada coisa
 
-- `audio/cues.json`: segundo em que cada palavra é falada. Imagem e efeitos seguem esses tempos.
+- `audio/cues.json`: segundo em que cada palavra é falada. Imagem e efeitos seguem esses tempos. `segura` estica trechos parados da animação para esperar a voz: `[quadro inicial, quadro final, quadros a mais]`.
 - `src/main.js`: cenas, textos e animação.
 - `src/ease.js`: easing, molas e squash & stretch.
 - `src/devices.js`: iPhone, MacBook, iPad, Watch, AirPods e HomePod em 3D.
@@ -27,4 +27,4 @@ npm run render                  # renderiza os quadros e grava em saida/
 - `render.js`: motion blur real, com 4 a 32 subquadros por quadro conforme o movimento.
 - `ferramentas/montar_perfil.py`: une os dois prints do perfil numa página e tira a linha "Seguido(a) por".
 
-A voz é sintética (Qwen3-TTS, Apache 2.0, guiada por uma voz pt-BR do Kokoro, também Apache 2.0). Trilha e efeitos são gerados por código, sem samples de terceiros.
+A locução atual foi enviada pelo cliente e fica fora do repositório: salve como `audio/locucao_nova.mp3` antes de gerar. `audio/locucao.flac` é a primeira versão, sintética (Qwen3-TTS, Apache 2.0, guiada por uma voz pt-BR do Kokoro, também Apache 2.0). Trilha e efeitos são gerados por código, sem samples de terceiros.

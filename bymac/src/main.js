@@ -7,7 +7,9 @@ import {clamp,lerp,prog,outExpo,inExpo,inOutExpo,outCubic,inCubic,outQuint,inOut
 
 const $=s=>document.querySelector(s),A=Math.PI/180;
 const C=(await (await fetch('/audio/cues.json')).json());   // segundo em que cada palavra e falada
-const DUR=C.dur;window.DUR=DUR;
+const DUR=C.dur;window.DUR=DUR+C.segura.reduce((s,x)=>s+x[2],0)/30;
+// segundo do video -> segundo da animacao. C.segura estica trechos parados para a cena esperar a voz (velocidade 1 nas pontas)
+const tempo=t=>{let o=0;for(const[a,b,n]of C.segura){const i=a/30+o,L=(b-a)/30,N=L+n/30;if(t<=i)break;if(t<i+N){const u=(t-i)/N;return a/30+L*(3*u*u-2*u**3)+N*(2*u**3-3*u*u+u)}o+=n/30}return t-o};
 const AZ='#3FA9F5',AZ2='#7CC8FF',INK='#0B1828';
 await Promise.all(['600 40px Geist','900 40px Geist','italic 40px ISerif','800 20px Orbitron'].map(f=>document.fonts.load(f,'aç')));await document.fonts.ready;
 const img=src=>new Promise(r=>{const i=new Image();i.onload=()=>r(i);i.src=src});
@@ -151,7 +153,8 @@ const word5=(o,i,t,out,ox,oy,dk)=>{for(const[s,fr]of[[o.b,0],[o.f,1]]){const on=
   l.forEach((e,j)=>{const p=t-(o.c-.2)-j*.028,sp=spring(p,2.2,.5),a=outExpo(clamp(p/.5)),st=e.style;st.opacity=p<=0?0:clamp(p/.08);const w=squash(wobble(p,2.8,6)*.3);st.transform=`translate(0,${(1-sp)*260}px) rotate(${(1-sp)*(j%2?9:-9)}deg) scale(${w[0]},${w[1]})`;
     if(fr){st.color='transparent';st.webkitTextStroke=`2.500px ${dk?'rgba(200,230,255,.55)':'rgba(255,255,255,.75)'}`}else st.color=mix(AZ,dk?'#ffffff':INK,inOutSine(prog(p,.12,.35)))})}};
 
-window.seek=(t,jx=0,jy=0)=>{
+window.seek=(t,jx,jy)=>anima(tempo(t),jx,jy);
+const anima=(t,jx=0,jy=0)=>{
   R.domElement.style.clipPath=t<K.hit-.36?'inset(0 0 957px 0)':'none';
   all.forEach(o=>o.visible=false);rings.forEach(o=>o.visible=false);fxb.clearRect(0,0,1080,1920);fxf.clearRect(0,0,1080,1920);
   let camS=1,camX=0,camY=0,camR=0,fl=0,flc='#fff';
