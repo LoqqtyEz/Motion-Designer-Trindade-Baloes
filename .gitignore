@@ -1,6 +1,6 @@
 node_modules/
 quadros/
-previa/
+previa*/
 previa.png
 saida/
 audio/*.wav
