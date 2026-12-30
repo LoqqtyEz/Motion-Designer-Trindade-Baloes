@@ -147,7 +147,7 @@ for j,t in enumerate(np.arange(np.ceil(a/(B/2))*(B/2),z-.2,B/2)):ac=ACO[int(t/BA
 u=tt(DUR);cr=np.zeros(len(u));k=rs.randint(0,len(u)-60,int(DUR*11));cr[k]=rs.uniform(-1,1,len(k));put('mus',0,fl(cr,900,6500)*.8+fl(rs.randn(len(u)),1200,5000)*.006,.5)
 # ---- mix: reverb, bomba do kick, voz por cima
 h=tt(1.9);IR=np.stack([fl(rs.randn(len(h)),250,6500)*np.exp(-h*3.6) for _ in(0,1)],1);IR/=np.sqrt((IR**2).sum(0));rv=np.stack([fftconvolve(bus['rev'][:,c],IR[:,c])[:N] for c in(0,1)],1)
-v,_=sf.read(f'{A}/voz.flac');v=np.pad(v,(0,max(0,N-len(v))))[:N];v=fl(v,lo=75);ap=fl(v,2600,9000)*.28+fl(v,90,220)*.12;v=np.tanh((v+ap)*3.0)*.42
+v,_=sf.read(f'{A}/voz.flac');v=np.pad(v,(0,max(0,N-len(v))))[:N];v=fl(v,lo=75);ap=fl(v,2600,9000)*.14+fl(v,90,220)*.08;v=np.tanh((v+ap)*1.6);v*=.112/np.sqrt((v[abs(v)>.02]**2).mean())
 env=np.sqrt(fftconvolve(v**2,np.ones(int(.12*SR))/(.12*SR),'same').clip(0));env=fftconvolve(np.minimum(1,env/.05),np.hanning(int(.16*SR))/np.hanning(int(.16*SR)).sum(),'same');dk=lambda q:(1-q*env)[:,None]
 def limpa(x,teto=.84):  # limiter com antecipacao de 4 ms: segura os picos sem distorcer
     from scipy.ndimage import minimum_filter1d as mf

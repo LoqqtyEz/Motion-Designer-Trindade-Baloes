@@ -4,3 +4,6 @@ previa/
 audio/*.wav
 # fotos do artista: ficam fora do repositorio publico
 assets/niink_*
+# locucao usada na mixagem: pode ser gravacao de uma pessoa, fica fora do repositorio publico
+audio/voz.flac
+audio/falas/palavras.json

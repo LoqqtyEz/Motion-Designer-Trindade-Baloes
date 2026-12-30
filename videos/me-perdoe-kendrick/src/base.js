@@ -48,10 +48,10 @@ export function tickCenas(t){let info=null;for(const c of cenas){const on=t>=c.t
   if(c.ent=='corte'){s*=mix(1.09,1,e)}
   if(c.sai=='zoom'){s*=mix(1,1.95,k);b+=k*24;o*=1-lim(k*1.25-.25)}
   if(c.sai=='longe'){s*=mix(1,.35,k);b+=k*20;o*=1-lim(k*1.2-.2)}
-  if(c.sai=='esq'){x-=k*1300;r-=k*7;b+=k*14}
-  if(c.sai=='dir'){x+=k*1300;r+=k*7;b+=k*14}
-  if(c.sai=='cima'){y-=k*1950;b+=k*8}
-  if(c.sai=='baixo'){y+=k*1950;b+=k*8}
+  if(c.sai=='esq'){x-=k*1300;r-=k*7;b+=k*22}
+  if(c.sai=='dir'){x+=k*1300;r+=k*7;b+=k*22}
+  if(c.sai=='cima'){y-=k*1950;b+=k*22}
+  if(c.sai=='baixo'){y+=k*1950;b+=k*22}
   const v=(t-c.t0);s*=1+v*.011;x+=Math.sin(t*.9)*5;y+=Math.cos(t*.7)*6;r+=Math.sin(t*.55)*.25; // camera viva
   for(const m of[c.m,c.mf])T(m,{x,y,s,r,o,b});c.cam={x,y,s,r,o};c.tick(t,t-c.t0,c)}
  return info}

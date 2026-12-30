@@ -1,6 +1,7 @@
 # Corta as pausas, encaixa as falas no tempo e gera vo.json (inicio/fim de cada palavra).
-# Uso: python3 audio/montar_voz.py <pasta_falas> <modelo_whisper> 01=1 02=2 ...  (qual tomada usar)
-import sys,os,json,re,unicodedata,difflib,numpy as np,soundfile as sf
+# Uso: python3 audio/montar_voz.py audio/falas <modelo_whisper>   (uma fala por arquivo: 01.mp3, 02.mp3 ...)
+# Com varias tomadas (01_1.wav, 01_2.wav), escolha com 01=1 02=2 ...
+import sys,os,json,re,subprocess,unicodedata,difflib,numpy as np,soundfile as sf
 from scipy.signal import resample_poly
 AQ=os.path.dirname(os.path.abspath(__file__));RZ=os.path.dirname(AQ);pasta,modelo=sys.argv[1:3];tom=dict(a.split('=') for a in sys.argv[3:])
 SR=48000;rot=json.load(open(f'{RZ}/roteiro.json'));cache=f'{pasta}/palavras.json';C=json.load(open(cache)) if os.path.exists(cache) else {}
@@ -8,7 +9,7 @@ n=lambda s:re.sub(r'[^a-z0-9]','',unicodedata.normalize('NFD',s.lower()).encode(
 GAP={'02':.10,'03':.22,'04':.24,'05':.16,'06':.24,'07':.14,'08':.26,'09':.30,'10':.32,'11':.36,'12':.28,'13':.42,'14':.48,'15':.34}
 M=None;pecas=[];t=.12;vo={}
 for k,txt in rot:
-    v=tom.get(k,'1');arq=f'{pasta}/{k}_{v}.wav';x,r=sf.read(arq);x=resample_poly(x,SR,r);h=480
+    v=tom.get(k,'1');arq=next(a for a in(f'{pasta}/{k}_{v}.wav',f'{pasta}/{k}.wav',f'{pasta}/{k}.mp3') if os.path.exists(a));x=np.frombuffer(subprocess.run(['ffmpeg','-v','error','-i',arq,'-ac','1','-ar',str(SR),'-f','f32le','-'],capture_output=True,check=True).stdout,np.float32).astype(float);h=480
     e=np.array([np.sqrt((x[i:i+h]**2).mean()) for i in range(0,len(x)-h,h)]);lim=max(.006,e.max()*.045);on=np.where(e>lim)[0];a,b=max(0,on[0]*h-1200),min(len(x),on[-1]*h+4800);x=x[a:b];e=e[a//h:b//h]
     ch=f'{k}_{v}'
     if ch not in C:
