@@ -1,0 +1,15 @@
+{
+  "name": "reels-motion",
+  "version": "1.0.0",
+  "private": true,
+  "scripts": {
+    "preview": "node render.js still previa 1,3,5,8,11,15,18,21,24,27",
+    "render": "bash montar.sh"
+  },
+  "dependencies": {
+    "@fontsource-variable/geist": "^6.0.2",
+    "@fontsource/instrument-serif": "^6.0.1",
+    "esbuild": "^0.28.2",
+    "three": "^0.188.0"
+  }
+}
