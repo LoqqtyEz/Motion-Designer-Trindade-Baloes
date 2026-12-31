@@ -89,50 +89,50 @@ def squeak(d=.13,f0=420,f1=980):
 # ================= MUSICA =================
 dr,mu,bs,rv=Bus(),Bus(),Bus(),Bus();B=.5
 CH=[([57,60,64,67],33),([53,57,60,64],29),([55,60,64,67],36),([55,59,62,67],31)] # Am7 F C G
-bar=lambda x:CH[int((x-2.5+1e-6)//2)%4]
+bar=lambda x:CH[int((x-S['2']+1e-6)//2)%4]
 on=lambda x,*r:any(a-1e-6<=x<b-1e-6 for a,b in r)
-full=[(2.5,4.5),(6.5,8.9),(9.5,11.6),(12,13.3),(15.5,19.0),(22.5,27),(30,32)]
-kicks=[];x=2.5
-while x<32:
+G=T['logo'];full=[(2,4),(6,7.9),(8.5,10.1),(10.5,11.5),(13.5,17.1),(20,24.1),(27,G)]
+kicks=[];x=S['2']
+while x<G:
     if on(x,*full):dr.add(x,kick(),.92);kicks.append(x)
-    elif on(x,(5,5.4),(13.5,13.9),(14.5,14.9),(19.5,19.9),(20.5,20.9),(21.5,21.9),(27.5,27.9),(29,29.4)):dr.add(x,kick(),.75);kicks.append(x)
-    b=round((x-2.5)/B)
+    elif on(x,(4.5,4.9),(11.5,11.9),(12.5,12.9),(17.5,17.9),(18.5,18.9),(19,19.4),(24.5,24.9),(26,26.4)):dr.add(x,kick(),.75);kicks.append(x)
+    b=round((x-S['2'])/B)
     if on(x,*full) and b%2==1:c=clap();dr.add(x,c,.42);rv.add(x,c,.14)
     if on(x,*full):
         dr.add(x+.25,hat(True),.15,.15)
         for k,(d,g) in enumerate([(.125,.10),(.25,.05),(.375,.12)]):dr.add(x+d,shaker(),g*2,-.3+.2*k)
     x+=B
 # viradas antes dos cortes
-for c in(4.75,9.25,11.75,16.625,17.875,19.25,29.75):
+for c in(4.25,8.25,10.25,14.625,15.875,17.25,26.75):
     for k in range(4):dr.add(c+k*.0625,hat(),.10+.05*k,-.3+.2*k);dr.add(c+k*.0625,clap(),.05+.05*k)
 pat=[0,.75,1.5,2,2.75,3.5];arp=[0,2,1,3,2,1,3,2]
-x=2.5
-while x<32:
-    c,r=bar(x);k=int(round((x-2.5)/.25))
-    act=on(x,*full);soft=on(x,(5,6.5),(13.3,15.4),(19.5,21.4),(27.5,29.7))
+x=S['2']
+while x<G:
+    c,r=bar(x);k=int(round((x-S['2'])/.25))
+    act=on(x,*full);soft=on(x,(4.5,6),(11.5,13.4),(17.5,18.9),(24.5,26.7))
     if act or soft:
         m=c[arp[k%8]]+12+(12 if k%8 in(3,6) else 0);g=.17 if act else .11
         p=pluck(m,.45,1.3 if act else .7);mu.add(x,p,g,.45*np.sin(k*1.7));rv.add(x,p,g*.6,-.45*np.sin(k*1.7))
         for j,q in enumerate([.375,.75]):mu.add(x+q,p,g*(.30-.13*j),(-1)**j*.7)
-    beat=((x-2.5)%2)/.5
+    beat=((x-S['2'])%2)/.5
     if act and round(beat*4)%16 in(0,3,6,8,11,14):bs.add(x,bass(r+(12 if round(beat*4)%16 in(6,14) else 0),.23),.55)
     if act and round(beat*4)%16 in(1,7,9,13):bs.add(x,bass(r,.12),.30)
     x+=.25
-x=2.5
-while x<32:
+x=S['2']
+while x<G:
     c,r=bar(x);d=2
-    for a,b,ct,g in[(2.5,4.5,2100,.8),(5,6.5,700,.7),(6.5,8.9,1500,.75),(9.5,11.6,2600,.85),(12,13.3,1100,.75),(13.3,15.4,800,.7),(15.5,19.2,2400,.85),(19.5,21.5,900,.75),(21.5,27.1,2500,.85),(27.5,29.9,900,.8),(30,32,2800,1)]:
+    for a,b,ct,g in[(2,4,2100,.8),(4.5,6,700,.7),(6,7.9,1500,.75),(8.5,10.1,2600,.85),(10.5,11.5,1100,.75),(11.5,13.4,800,.7),(13.5,17.2,2400,.85),(17.5,19,900,.75),(19,24.1,2500,.85),(24.5,26.9,900,.8),(27,G,2800,1)]:
         s,e=max(x,a),min(x+d,b)
         if e-s>.05:p=pad(c,e-s,ct);mu.add(s,p,g*1.15);rv.add(s,p,g*.25)
     x+=d
-for a in(5,13.5,19.5,27.5):c,r=bar(a);bs.add(a,bass(r,1.4)*np.exp(-t_(1.4)/.8),.5)
-for a in(2.5,9.5,12,15.5,16.75,18,21.5,22.5,30,30.75,31.25,32):c,r=bar(min(a,31.9));p=stab([m+12 for m in c]);mu.add(a,p,1.0);rv.add(a,p,.5)
+for a in(4.5,11.5,17.5,24.5):c,r=bar(a);bs.add(a,bass(r,1.4)*np.exp(-t_(1.4)/.8),.5)
+for a in(2,8.5,10.5,13.5,14.75,16,19,20,27,27.75,28.25,G):c,r=bar(min(a,G-.1));p=stab([m+12 for m in c]);mu.add(a,p,1.0);rv.add(a,p,.5)
 # acorde final com cauda
-c=[57,60,64,69,72];p=sum(pluck(m,2.2,.8) for m in c)*.16;mu.add(32,p,1);rv.add(32,p,1);dr.add(32,kick(),.9);bs.add(32,bass(33,1.6)*np.exp(-t_(1.6)/.7),.6)
-p=pad([57,60,64,69],2.3,1500)*np.linspace(1,0,int(2.3*SR))[:,None]**1.3;mu.add(32,p,1.0);rv.add(32,p,.5)
-for i,m in enumerate((81,84,88,93)):q=pluck(m,.7,1.1);mu.add(32.5+i*.125,q,.11,-.4+.27*i);rv.add(32.5+i*.125,q,.10)
+c=[57,60,64,69,72];p=sum(pluck(m,2.2,.8) for m in c)*.16;mu.add(G,p,1);rv.add(G,p,1);dr.add(G,kick(),.9);bs.add(G,bass(33,1.6)*np.exp(-t_(1.6)/.7),.6)
+p=pad([57,60,64,69],2.3,1500)*np.linspace(1,0,int(2.3*SR))[:,None]**1.3;mu.add(G,p,1.0);rv.add(G,p,.5)
+for i,m in enumerate((81,84,88,93)):q=pluck(m,.7,1.1);mu.add(G+.5+i*.125,q,.11,-.4+.27*i);rv.add(G+.5+i*.125,q,.10)
 # abertura "parada": o mesmo loop abafado, como som vindo de outro comodo
-ab=Bus();ab.add(0,pad([57,60,64],2.0,320),.55)
+ab=Bus();ab.add(0,pad([57,60,64],1.55,320),.55)
 # ================= EFEITOS =================
 fx,fr=Bus(),Bus()
 def F(at,x,g=1,pan=0,r=.12):fx.add(at,x,g,pan);fr.add(at,x,g*r,pan)
@@ -140,8 +140,8 @@ def F(at,x,g=1,pan=0,r=.12):fx.add(at,x,g,pan);fr.add(at,x,g*r,pan)
 F(0,whoosh(.55,2600,500,.05,1.2,(-.2,.2))[:],.30)
 p=0
 for i in range(17):F(.02+.62*(i/16)**1.9,tick(1900-25*i,.02),.17,r=.05)
-F(T['parado']-.02,thump(95,.2),.45,r=.05);F(1.2,tick(900,.03),.25);F(1.24,swish(.3,500,2200,(0,.1)),.16)
-F(1.55,squeak(.16,300,640),.30);F(1.72,squeak(.16,520,260),.32);F(1.76,riser(.72,500,9000),.42)
+F(T['parado']-.02,thump(95,.2),.45,r=.05);F(.7,tick(900,.03),.25);F(.74,swish(.3,500,2200,(0,.1)),.16)
+F(1.05,squeak(.16,300,640),.30);F(1.22,squeak(.16,520,260),.32);F(1.26,riser(.72,500,9000),.42)
 F(T['salto'],boing(210,.34,7),.42);F(T['salto'],swish(.55,400,5200,(0,.7)),.5)
 # 2 impacto na lente + quiques afinados
 F(S['2'],boom(),.95,r=.3);F(S['2']+.02,whoosh(.5,4200,350,.06,1.1,(.2,-.4)),.5)
@@ -153,7 +153,7 @@ F(S['3'],boom(),.55,r=.3);F(S['3'],whoosh(1.5,3000,180,.05,.9,(0,0)),.35)
 for i in range(46):
     d=i/46;F(S['3']+.47+1.25*d**.75,pop(300+rng.random()*420,1.7,.055),.13*(1-.55*d),rng.random()*1.8-.9,.2)
 F(T['suamarca'],pop(420,2.1,.1),.42);F(T['suamarca']+.05,mar(81,.4),.16,r=.5)
-for h,d in((T['disputa']+.1,.34),(T['centenas']-.05,.38),(T['outras']-.1,.42)):F(h,boing(260,.24,6),.26);F(h+d,mar(64),.3,r=.35);F(h+d,thump(110,.16),.28)
+for h,d in((T['disputa']+.1,.34),(T['centenas']-.05,.38),(T['outras']-.14,.36)):F(h,boing(260,.24,6),.26);F(h+d,mar(64),.3,r=.35);F(h+d,thump(110,.16),.28)
 F(T['wipe']-.32,boing(200,.34,7),.42);F(T['wipe']-.30,swish(.42,500,5000,(0,.7)),.4)
 for i in range(4):F(T['wipe']-.04+i*.05,whoosh(.44,500+i*160,4200+i*700,.55,1.1,(-.8+.2*i,.8)),.34)
 # 4a editor: painel, keyframes, bola na curva
@@ -182,38 +182,41 @@ for i in range(11):F(S['52']+.36+i*.085,pop(620+rng.random()*380,1.5,.05),.13,.2
 F(T['sai'],boing(230,.3,7),.36);F(T['sai'],swish(.5,500,4600,(0,-.4)),.34)
 # 6 chave
 F(S['6']+.30,thump(95,.26),.5);F(S['6']+.30,boing(150,.26,8),.24);F(T['liga']-.34,squeak(.28,220,420),.24);F(T['liga']-.02,swish(.18,700,5200,(-.4,.5)),.42)
-F(T['liga']+.12,clack(),.9,.2,.3);F(T['liga']+.12,mar(76),.45,r=.6);F(T['liga']+.17,mar(81),.45,r=.6);F(T['liga']+.13,boom(),.6,r=.25);F(T['liga']+.1,whoosh(.7,500,5600,.35,1.0,(.3,-.3)),.45);F(20.6,riser(.92,350,8000),.30)
+F(T['liga']+.12,clack(),.9,.2,.3);F(T['liga']+.12,mar(76),.45,r=.6);F(T['liga']+.17,mar(81),.45,r=.6);F(T['liga']+.13,boom(),.6,r=.25);F(T['liga']+.1,whoosh(.7,500,5600,.35,1.0,(.3,-.3)),.45);F(T['liga']-.9,riser(.92,350,8000),.30)
 # 7 conversa e link
 F(S['7']-.05,whoosh(.6,350,2800,.35,1.1,(0,.1)),.4)
-F(T['chama']+.12,swish(.14,900,3800),.2);F(T['chama']+.15,pop(520,2.2,.09),.46,.35)
-for i in range(3):F(T['direct']+.02+i*.09,tick(1500+i*150,.02),.14,-.4)
-F(T['direct']+.30,pop(700,.62,.1),.44,-.35);F(T['direct']+.35,mar(76,.3),.16,-.35,.4);F(T['direct']+.54,pop(560,.6,.1),.40,-.3);F(T['direct']+.58,mar(81,.3),.14,-.3,.4)
+F(T['chama']+.04,swish(.14,900,3800),.2);F(T['chama']+.07,pop(520,2.2,.09),.46,.35)
+for i in range(3):F(T['direct']+.01+i*.06,tick(1500+i*150,.02),.14,-.4)
+F(T['direct']+.20,pop(700,.62,.1),.44,-.35);F(T['direct']+.25,mar(76,.3),.16,-.35,.4);F(T['direct']+.38,pop(560,.6,.1),.40,-.3);F(T['direct']+.42,mar(81,.3),.14,-.3,.4)
 F(T['zap']-.12,whoosh(.45,500,4600,.5,1.0,(.6,-.6)),.38);F(T['zap']+.14,thump(110,.18),.3);F(T['zap']+.14,pop(360,2.1,.11),.45);F(T['zap']+.2,mar(79,.4),.2,r=.5);F(T['zap']+.29,mar(84,.4),.2,r=.5)
 F(T['vem']-.02,swish(.6,600,2600,(.8,.3)),.2);F(T['clica']-.02,click(),.85);F(T['clica']+.02,whoosh(.5,500,6200,.6,1.0,(.2,-.2)),.5);F(T['clica'],shimmer([69,76,81],.4,8,5),.4,r=.5)
 # 8 final
-F(S['8'],boom(),.55,r=.3);F(T['valer']-.05,swish(.3,700,4200,(-.3,.2)),.22);F(T['pena']-.05,swish(.3,900,5200,(-.3,.3)),.2);F(28.9,riser(1.08,350,9500),.42);F(T['ponto']-.6,swish(.6,400,3600,(-.8,.7)),.3)
+F(S['8'],boom(),.55,r=.3);F(T['valer']-.05,swish(.3,700,4200,(-.3,.2)),.22);F(T['pena']-.05,swish(.3,900,5200,(-.3,.3)),.2);F(T['ponto']-1.1,riser(1.08,350,9500),.42);F(T['ponto']-.6,swish(.6,400,3600,(-.8,.7)),.3)
 F(T['ponto'],boom(),1.0,.2,.35);F(T['ponto'],mar(69),.45,.3,.6);F(T['ponto']+.31,mar(76,.4),.2,.3,.5);F(T['ponto']+.03,shimmer([69,72,76,81],1.2,16,8),.6,r=.6)
 F(T['cta'],pop(330,2.1,.12),.45);F(T['cta']+.12,pop(480,2,.08),.24,-.3);F(T['cta']+.2,pop(560,2,.08),.24,.3);F(T['clique']-.02,click(),.8);F(T['clique'],shimmer([72,76,81,84],.9,12,4),.5,r=.6)
 # assinatura: textos saem, a bola salta, as pecas da logo encaixam na batida
-G=T['logo'];F(T['clique']+.10,swish(.32,900,4200,(-.2,.2)),.24);F(T['clique']+.22,boing(220,.3,7),.36);F(T['clique']+.24,swish(.42,500,4200,(.7,0)),.32);F(G-.62,riser(.62,500,9000),.34)
+F(T['clique']+.10,swish(.32,900,4200,(-.2,.2)),.24);F(T['clique']+.22,boing(220,.3,7),.36);F(T['clique']+.24,swish(.42,500,4200,(.7,0)),.32);F(G-.62,riser(.62,500,9000),.34)
 F(G-.38,whoosh(.42,500,5200,.8,1.0,(.7,0)),.42);F(G-.33,whoosh(.42,420,4200,.8,1.0,(-.7,0)),.36);F(G,boom(),1.0,r=.35);F(G,clack(),.7,.15,.3);F(G+.05,clack(),.5,-.2,.3);F(G+.10,mar(81),.4,r=.6)
 F(G+.05,swish(.5,900,4600,(-.7,.7)),.26);F(G,shimmer([69,72,76,81],1.3,18,11),.55,r=.6)
 for i in range(12):F(G+.15+i*.026,tick(1700+70*i,.022),.13,-.6+i*.1,.1)
 F(G+.80,mar(88,.7),.30,r=.7)
 # ================= VOZ =================
 vo=np.zeros(N)
-for f,a,b,at in J['FALAS']:
-    w=wave.open(f'audio/voz/{f}.wav');x=np.frombuffer(w.readframes(-1),'<i2').astype(float)/32768 if w.getsampwidth()==2 else None;x=resample_poly(x,SR,w.getframerate())
-    x=x[int(a*SR):int(b*SR)].copy();n=int(.012*SR);x[:n]*=np.linspace(0,1,n);x[-n*2:]*=np.linspace(1,0,n*2);x/=np.sqrt(np.mean(x[np.abs(x)>.02]**2))+1e-9;i=int(at*SR);x=x[:N-i];vo[i:i+len(x)]+=x*.13
-vo=bq(vo,85,'high');vo+=.38*bq(bq(vo,2600,'high'),6500,'low');vo-=.18*bq(bq(vo,220,'high'),420,'low')
-air=bq(np.tanh(bq(vo,3500,'high')*9)/9,6500,'high');vo+=air*.9
-e=np.sqrt(sosfilt(butter(1,18/(SR/2),'low',output='sos'),vo**2).clip(1e-9));g=np.where(e>.10,(.10/e)**.62,1);g=sosfiltfilt(butter(1,30/(SR/2),'low',output='sos'),g);vo=np.tanh(vo*g*1.5)/1.5*1.75
+x0=np.frombuffer(subprocess.run(['ffmpeg','-v','error','-i','audio/voz/locucao.mp3','-af','aresample=48000:filter_size=256:phase_shift=10:cutoff=0.98','-ac','1','-f','f32le','-'],capture_output=True,check=True).stdout,'<f4').astype(float)
+for a,b,at in J['FALAS']:
+    x=x0[int(a*SR):int(b*SR)].copy();n=int(.008*SR);x[:n]*=np.sin(np.linspace(0,np.pi/2,n))**2;x[-n:]*=np.cos(np.linspace(0,np.pi/2,n))**2;i=int(at*SR);x=x[:N-i];vo[i:i+len(x)]+=x
+# tratamento da locucao: corte de grave, corpo limpo, presenca, brilho, de-esser e compressao suave (fase zero)
+fz=lambda x,f,k,o=1:sosfiltfilt(butter(o,np.array(f)/(SR/2),k,output='sos'),x)
+vo=fz(vo,70,'high',2);vo-=.16*fz(vo,(230,430),'band');vo+=.30*fz(vo,(2600,5600),'band')+.55*fz(vo,9000,'high')
+ss=fz(vo,(5500,9500),'band',2);es=np.sqrt(fz(ss**2,40,'low').clip(1e-12));lv=np.sqrt(fz(vo**2,40,'low').clip(1e-12));red=np.clip(es/(lv*.55+1e-4),1,2.2);vo-=ss*(1-1/red)
+vo*=.13/np.sqrt(np.mean(vo[np.abs(vo)>.02]**2))
+e=np.sqrt(fz(vo**2,14,'low').clip(1e-9));g=np.where(e>.11,(.11/e)**.45,1);vo=vo*g*1.18;vo=np.tanh(vo*1.05)/1.05*1.35
 V=np.stack([vo,vo],1);V=V+rev(V,IRs)*.055
 # ================= MIX =================
 sc=np.ones(N);n=t_(.32)
 for k in kicks:i=int(k*SR);m=min(len(n),N-i);sc[i:i+m]=np.minimum(sc[i:i+m],1-.62*np.exp(-n[:m]/.085))
 music=dr.a*.80+(mu.a*.95+rev(rv.a,IRb)*1.1)*sc[:,None]+bs.a*.62*sc[:,None]+ab.a
-music[int(32.0*SR):]*=np.interp(np.arange(N-int(32*SR))/SR,[0,1.3,DUR-32-.15,DUR-31],[1,.8,0,0])[:,None]
+music[int(G*SR):]*=np.interp(np.arange(N-int(G*SR))/SR,[0,1.3,DUR-G-.15,DUR-G+1],[1,.8,0,0])[:,None]
 sfx=fx.a+rev(fr.a,IRb)*2.2
 duck=sosfiltfilt(butter(1,5/(SR/2),'low',output='sos'),(np.convolve((np.abs(vo)>.02).astype(float),np.ones(int(.12*SR))/int(.12*SR),'same')>.02).astype(float)).clip(0,1)
 def master(x,fn,alvo=-14):
@@ -226,5 +229,7 @@ def master(x,fn,alvo=-14):
     pk=np.abs(x).max(1);L=int(.004*SR);from scipy.ndimage import maximum_filter1d,uniform_filter1d
     g=np.minimum(1,.77/np.maximum(maximum_filter1d(pk,2*L+1),1e-6));g=uniform_filter1d(g,L*2);x=(x*g[:,None]).clip(-.79,.79);sv(x,fn);os.remove(tmp)
     o=subprocess.run(['ffmpeg','-i',fn,'-af','ebur128=peak=true','-f','null','-'],capture_output=True,text=True).stderr;print(fn,'LUFS',o.split('I:')[-1].split('LUFS')[0].strip(),'pico',o.split('Peak:')[-1].split('dBFS')[0].strip())
-master(music*(1-.50*duck[:,None])*.62+sfx*(1-.22*duck[:,None])*.62+V*1.12,'audio/mix.wav')
+# a locucao manda: trilha e efeitos abaixam, e a faixa da fala abre espaco so enquanto ha voz
+bed=music*(1-.56*duck[:,None])*.62+sfx*(1-.40*duck[:,None])*.62;bed-=.42*duck[:,None]*np.stack([fz(bed[:,c],(320,4200),'band') for c in(0,1)],1)
+master(bed+V*1.12,'audio/mix.wav')
 master(music*.62+sfx*.66,'audio/mix_sem_voz.wav')

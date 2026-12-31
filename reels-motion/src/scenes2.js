@@ -54,7 +54,7 @@ export function s4b(){const b=bg({}),bk=L2(),d3=L3('dark',1.1),fr=L2();const CY=
   const dg=[...Array(4)].map(()=>[...Array(10)].map((_,n)=>{const s=new Text(String(n),{size:104,weight:660});fr.scene.add(s);return s}));const col=new Text(':',{size:104,weight:560});fr.scene.add(col);
   return{on:[S[41],S[5]],layers:[b,bk,d3,fr],post:{glow:.22},update(t){const t0=S[41];
     b.o={time:t*.8,light:0,seed:7.7,vig:.3,fill:[.03,.20,.80],fillk:1-E.soft(prog(t,t0,t0+.22))};const zm=an(t,t0,S[5],0,120,E.lin)+wob(t,t0+.02,7,9)*20;for(const l of[bk,d3,fr])l.cam.position.z=D-zm;
-    a.std(t,540,330,{t0:T.prendem-.16,t1:T.pisca-.04,d:.45,st:.018,dy:90});c.std(t,540,590,{t0:T.olhar-.08,t1:T.pisca,d:.55,st:.03,dy:130,keep:1,f:i=>({s:1+.1*wobs(t,T.olhar+i*.03,3,6)})});
+    a.std(t,540,330,{t0:T.prendem-.16,t1:T.pisca-.08,out:.18,so:.005,d:.45,st:.018,dy:90});c.std(t,540,590,{t0:T.olhar-.08,t1:T.pisca-.04,out:.2,so:.008,d:.55,st:.03,dy:130,keep:1,f:i=>({s:1+.1*wobs(t,T.olhar+i*.03,3,6)})});
     // olho
     const op=E.back(prog(t,T.prendem-.12,T.prendem+.26))*(1-E.in(prog(t,T.pisca-.06,T.pisca+.08)));const bl=t>T.trava-.16&&t<T.trava+.12?1-Math.sin(prog(t,T.trava-.16,T.trava+.10)*Math.PI)*.96:1;
     // o olhar persegue a bolinha branca num arco e trava em quem assiste
@@ -68,7 +68,7 @@ export function s4b(){const b=bg({}),bk=L2(),d3=L3('dark',1.1),fr=L2();const CY=
     sh.at(t,t0-.02,540,CY);sh2.at(t,T.pisca+.06,540,CY);
     // cronometro: 60 tracos nascem em onda (overlap)
     tk.forEach((q,i)=>{const an0=i/60*Math.PI*2;const p=spring(t,T.pisca+.1+i*.006,2.4,.5);const lit=u*60>i?1:0;const lp=clamp(u*60-i);const rr=lerp(120,(i%5?300:290),p)-end*170+26*Math.max(0,1-Math.abs(u*60-i)/3)*(u<1?1:0);q.set({x:540+Math.sin(an0+end*1.4)*rr,y:CY-Math.cos(an0+end*1.4)*rr,r:an0+end*1.4,a:p>0?clamp(p*2)*(1-end):0,sy:1+.5*Math.max(0,1-Math.abs(u*60-i)/3)});q.tint(mix3([.20,.27,.38],[.36,.74,1],lit*clamp(lp*2)))});
-    a2.std(t,540,330,{t0:T.contam-.1,t1:S[5]-.16,d:.45,st:.016,dy:90});c2.std(t,540,590,{t0:T.historia-.1,t1:S[5]-.14,d:.55,st:.026,dy:130,keep:1});d.std(t,540,1580,{t0:T.segundos-.1,t1:S[5]-.12,d:.45,st:.018,dy:80});
+    a2.std(t,540,330,{t0:T.contam-.04,t1:S[5]-.16,d:.45,st:.016,dy:90});c2.std(t,540,590,{t0:T.historia-.1,t1:S[5]-.14,d:.55,st:.026,dy:130,keep:1});d.std(t,540,1580,{t0:T.segundos-.1,t1:S[5]-.12,d:.45,st:.018,dy:80});
     const cs=Math.round(u*500),vis=clamp((t-T.pisca-.2)*6)*(1-end);const v=[0,Math.floor(cs/100),Math.floor(cs/10)%10,Math.floor(cs)%10];dg.forEach((col_,j)=>col_.forEach((o,n)=>{const on=v[j]==n;o.visible=on&&vis>0;if(on)o.place(540+[-118,-54,54,118][j],1760-40,()=>({a:vis,k:0,c:wht}))}));col.visible=vis>0;col.place(540,1710,()=>({a:vis}));
   }}}
 // ================= 5 · LOGOS / ANUNCIOS / VIDEOS =================
@@ -143,14 +143,14 @@ export function s7(){const b=bg({}),bk=L2(),d3=L3('light',.95),fr=L2(),d4=L3('li
   return{on:[S[7],S[8]],layers:[b,bk,d3,fr,d4],ph,clear:[.03,.05,.1],post:{glow:0},update(t){const t0=S[7],K=T.clica;
     const ck=E.in(prog(t,K,S[8]));b.o={time:t*.7,light:1,seed:4.4,vig:.10,fill:[.28,.62,1],fillk:Math.max(1-E.soft(prog(t,t0,t0+.34)),0),circ:t>K?[744,1190,ck*2300,1]:null};
     for(const l of[bk,d3,fr,d4])l.cam.position.z=D-an(t,t0,S[8],0,130,E.lin);
-    a.std(t,540,300,{t0:T.chama-.1,t1:T.zap-.22,d:.45,st:.016,dy:80});c.std(t,540,545,{t0:T.direct-.1,t1:T.zap-.2,d:.55,st:.03,dy:130,keep:1});
-    a2.std(t,540,300,{t0:T.zap-.12,t1:T.vem-.2,d:.45,st:.014,dy:80});c2.std(t,540,545,{t0:T.bio-.12,t1:T.vem-.18,d:.5,st:.03,dy:130,keep:1});
+    a.std(t,540,300,{t0:T.chama-.1,t1:T.zap-.28,out:.18,so:.006,d:.45,st:.016,dy:80});c.std(t,540,545,{t0:T.direct-.1,t1:T.zap-.24,out:.2,so:.008,d:.55,st:.03,dy:130,keep:1});
+    a2.std(t,540,300,{t0:T.zap-.12,t1:T.vem-.28,out:.18,so:.005,d:.45,st:.014,dy:80});c2.std(t,540,545,{t0:T.bio-.12,t1:T.vem-.24,out:.2,so:.008,d:.5,st:.03,dy:130,keep:1});
     a3.std(t,540,300,{t0:T.vem-.1,d:.45,st:.013,dy:80});c3.std(t,540,545,{t0:T.orc-.1,d:.55,st:.026,dy:130,keep:1,f:i=>({s:1+.1*wobs(t,T.orc+i*.03,3,6)})});
     const i=E.out(prog(t,t0+.02,t0+.85)),z=E.inOut(prog(t,T.zap-.12,T.zap+.42));ph.put({x:540,y:lerp(2700,1400,i),z:z*160,s:lerp(1.0,1.12,z),rx:lerp(-.8,-.08,i)+z*.05,ry:lerp(-1.0,.20,E.out(prog(t,t0,t0+1.0)))+an(t,t0+.6,S[8],0,-.34,E.lin),r:lerp(-.3,-.05,i)+z*.03});sh.set({x:560,y:lerp(2700,1460,i),z:-300,a:i*.9});const ps=E.inOut(prog(t,T.zap-.12,T.zap+.34));cb.set({x:290-ps*220,y:630,a:1-ps*.6});pf.set({x:290+(1-ps)*600,y:630-28*E.soft(prog(t,T.bio,S[8]))});st.set({x:290,y:48});
     // baloes saltam da tela em camadas diferentes de profundidade
     const pop=(s,x,y,Z,d,side)=>{const k=spring(t,d,2.5,.42),e=E.in(prog(t,T.zap-.14+(side>0?0:.04),T.zap+.16));const p=an(t,d,T.zap+.2,0,1,E.lin);s.set({x:x+(1-k)*side*110+side*e*900,y:y-p*18-e*160,z:Z,s:lerp(.3,1,k)*(1-e*.2),sx:1+.16*wobs(t,d+.08,4,7),sy:1-.16*wobs(t,d+.08,4,7),r:(1-k)*side*.18+side*e*.3+side*.012,ry:(ph.rotation.y)*.8,a:clamp((t-d)*14)*(1-e)})};
-    pop(b1,736,1060,170,T.chama+.12,1);const ty=T.direct-.02;const tv=t>ty&&t<T.direct+.30;const tk=spring(t,ty,2.8,.5);tb.set({x:266,y:1290,z:230,s:tk,a:tv?1:0});dt.forEach((q,j)=>q.set({x:266-40+j*40-5,y:1284-13*Math.max(0,Math.sin((t-ty)*11-j*.9)),z:231,a:tv?clamp((t-ty)*10):0}));pop(b2,320,1300,230,T.direct+.30,-1);
-    pop(b3,318,1580,200,T.direct+.54,-1);
+    pop(b1,736,1060,170,T.chama+.04,1);const ty=T.direct-.02;const tv=t>ty&&t<T.direct+.20;const tk=spring(t,ty,2.8,.5);tb.set({x:266,y:1290,z:230,s:tk,a:tv?1:0});dt.forEach((q,j)=>q.set({x:266-40+j*40-5,y:1284-13*Math.max(0,Math.sin((t-ty)*11-j*.9)),z:231,a:tv?clamp((t-ty)*10):0}));pop(b2,320,1300,230,T.direct+.20,-1);
+    pop(b3,318,1580,200,T.direct+.38,-1);
     // pilula do WhatsApp (unico verde do video = von Restorff)
     const zk=spring(t,T.zap+.10,2.3,.42);const pr=t>K-.1&&t<K+.3?-.07*Math.sin(prog(t,K-.10,K+.14)*Math.PI):0;const zy=1190+Math.sin(t*2.4)*5;zp.set({x:540,y:zy+(1-zk)*300,z:330,s:lerp(.25,.93,zk)*(1+pr),sx:1+.13*wobs(t,T.zap+.2,3.6,6),sy:1-.2*wobs(t,T.zap+.2,3.6,6),a:clamp((t-T.zap-.1)*12),ry:-.07+.05*Math.sin(t*1.5),r:-.02});
     // cursor chega em arco e clica

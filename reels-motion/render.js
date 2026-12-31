@@ -10,5 +10,5 @@ const srv=http.createServer((r,s)=>{const u=decodeURI(r.url.split('?')[0]);if(r.
  const still=mode=='still';const q=still?(a[1]||.5):(a[2]||1),N=+(still?(a[2]||4):(a[3]||0));
  await g.goto(`http://localhost:${srv.address().port}/?q=${q}`);await g.waitForFunction('window.ready',null,{timeout:60000});const T0=Date.now();
  const fr=still?a[0].split(',').map(t=>Math.round(t*30)):Array.from({length:a[1]-a[0]},(_,i)=>+a[0]+i);let n=0;const [pk,pn]=(process.env.PARTE||'0/1').split('/').map(Number);
- for(const i of fr){if(i%pn!=pk)continue;if(!still&&fs.existsSync(p.join(dir,name(i))))continue;await g.evaluate(([i,N])=>shot(i,N),[i,N]);n++}
+ for(const i of fr){if(i%pn!=pk)continue;if(!still&&fs.existsSync(p.join(dir,name(i))))continue;await g.evaluate(([i,N])=>shot(i,N,1),[i,N]);n++}
  console.log(n,'quadros',((Date.now()-T0)/1000).toFixed(1)+'s');await b.close();process.exit()});

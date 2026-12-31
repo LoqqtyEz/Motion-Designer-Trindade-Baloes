@@ -1,6 +1,6 @@
 # Reels · Motion Design
 
-Vídeo vertical de 34,5 s (1080x1920, 30 qps) que divulga serviços de motion design. Tudo é feito em código: cenas em Three.js, quadro a quadro, com motion blur real (vários subquadros por quadro), trilha e efeitos sonoros sintetizados.
+Vídeo vertical de 31,5 s (1080x1920, 30 qps) que divulga serviços de motion design. Tudo é feito em código: cenas em Three.js, quadro a quadro, com motion blur real (vários subquadros por quadro), trilha e efeitos sonoros sintetizados.
 
 ## Como gerar
 
@@ -13,7 +13,7 @@ bash montar.sh        # som, quadros e os dois MP4 em saida/
 
 `npm run preview` salva alguns quadros em `previa/`. Para refazer um trecho, apague os quadros dele e rode `montar.sh` de novo.
 
-- `saida/reels_motion_design.mp4`: com locução.
+- `saida/reels_motion_design.mp4`: com locução, em qualidade máxima. Para um arquivo mais leve: `CRF=19 TETO=12M bash montar.sh`.
 - `saida/reels_motion_design_sem_voz.mp4`: só trilha e efeitos, para gravar a própria voz.
 
 ## Onde mexer
@@ -31,20 +31,20 @@ bash montar.sh        # som, quadros e os dois MP4 em saida/
 
 | Tempo | Cena | Efeitos |
 |---|---|---|
-| 0,0–2,5 | Feed parado; a bola acorda e salta para a lente | pull back, squash and stretch, arco, motion blur |
-| 2,5–5,0 | "Em movimento, ninguém esquece." | split text, overlap, bola vira o pingo do "i" |
-| 5,0–9,4 | Uma bola roxa entre centenas cinza | match cut, pull back, parallax, von Restorff, wipe em camadas |
-| 9,5–12,0 | Editor de curvas | easing, track matte no texto "animação" |
-| 12,0–15,5 | Olho e cronômetro | match cut, squash and stretch, overlap |
-| 15,5–19,5 | Logos, anúncios, vídeos | logo montada em 3D, track matte (contorno só sobre o objeto), arcos |
-| 19,5–22,5 | Chave liga/desliga | antecipação, stretch, wipe circular |
-| 22,5–27,5 | Direct e WhatsApp da bio | parallax, von Restorff (único verde do vídeo) |
-| 27,5–34,5 | Preço, botão e assinatura | split text, arcos, trim path no anel, logo final |
+| 0,0–2,0 | Feed parado; a bola acorda e salta para a lente | pull back, squash and stretch, arco, motion blur |
+| 2,0–4,5 | "Em movimento, ninguém esquece." | split text, overlap, bola vira o pingo do "i" |
+| 4,5–8,5 | Uma bola roxa entre centenas cinza | match cut, pull back, parallax, von Restorff, wipe em camadas |
+| 8,5–10,5 | Editor de curvas | easing, track matte no texto "animação" |
+| 10,5–13,5 | Olho e cronômetro | match cut, squash and stretch, overlap |
+| 13,5–17,5 | Logos, anúncios, vídeos | logo montada em 3D, track matte (contorno só sobre o objeto), arcos |
+| 17,5–20,0 | Chave liga/desliga | antecipação, stretch, wipe circular |
+| 20,0–24,5 | Direct e WhatsApp da bio | parallax, von Restorff (único verde do vídeo) |
+| 24,5–31,5 | Preço, botão e assinatura | split text, arcos, trim path no anel, logo final |
 
 ## Origem do material
 
 - Logo: arquivo enviado pelo cliente (`assets/logo.png`).
-- Locução: voz sintética (Chatterbox Multilingual, licença MIT). Não é a voz de uma pessoa real.
+- Locução: gravação enviada pelo cliente (`audio/voz/locucao.mp3`). Para trocar, substitua o arquivo e ajuste `FALAS` e `T` em `src/time.js`.
 - Trilha e efeitos: sintetizados em `audio/som.py`, sem amostras de terceiros.
 - Fontes: Geist e Instrument Serif (licença OFL).
 - "onda", "leve 3 pague 2" e as mensagens do chat são exemplos fictícios.

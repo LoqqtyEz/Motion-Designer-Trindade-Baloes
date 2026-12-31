@@ -108,7 +108,7 @@ void main(){vec2 p=vUv+off;vec3 dk=mix(vec3(.004,.008,.016),vec3(.0008,.002,.006
  dk+=vec3(.002,.012,.04)*exp(-dot((p-vec2(.5,.42))*vec2(1.3,1.),(p-vec2(.5,.42))*vec2(1.3,1.))*7.);
  for(int k=0;k<4;k++){float i=float(k);float y=.06+i*.27+wave(p,i);float d=p.y-y;float dir=mod(i,2.)<.5?-1.:1.;d*=dir;float edge=smoothstep(-.0012,.0016,d);
   float fade=.25+.75*smoothstep(.15,.85,noise(vec2(p.x*1.6+i*7.+time*.12+seed,i*3.7)));
-  float g=edge*exp(-d*(9.+i*1.5))*fade;float rim=edge*exp(-d*75.)*fade;
+  float dp=max(d,0.);float g=edge*exp(-dp*(9.+i*1.5))*fade;float rim=edge*exp(-dp*75.)*fade;
   dk+=g*vec3(.003,.034,.155)*fade*1.05+rim*vec3(.03,.2,.62)*.62;
   vec3 b=mix(vec3(.62,.83,1.),vec3(.80,.92,1.),.5+.5*sin(i*2.+seed));lt=mix(lt,toLin(b),g*.62);lt=mix(lt,vec3(1.),rim*.55);}
  vec2 s=p*vec2(1080.,1920.)/74.;vec2 c=floor(s);float h=hash(c+seed);vec2 q=fract(s)-.5-(vec2(hash(c+3.1),hash(c+7.7))-.5)*.7;float st=smoothstep(.05,.0,length(q))*step(.86,h)*(.35+.65*sin(time*2.+h*60.)*.5+.3);dk+=st*vec3(.12,.4,.8)*.8;
@@ -123,7 +123,7 @@ export const wipeMat=fsMat(`uniform float l[4],t[4];uniform vec3 c[4];uniform ve
  for(int i=0;i<4;i++){float a=(1.-smoothstep(l[i]-f,l[i]+f,x))*smoothstep(t[i]-f,t[i]+f,x);float sh=exp(-max(0.,x-l[i])*26.)*.22*step(l[i],x)*step(.001,l[i]);o.rgb*=1.-sh*(1.-0.)*step(.001,o.a);vec3 k=c[i]*(i<3?1.+.22*clamp(x-l[i],-1.,0.):1.);o=mix(o,vec4(k,1.),a);}if(o.a<.002)discard;gl_FragColor=o;}`,
  {l:{value:[0,0,0,0]},t:{value:[0,0,0,0]},c:{value:[0,1,2,3].map(()=>new THREE.Color())},dir:{value:new THREE.Vector2(1,0)}},PREMUL);
 // ---------- pos: bloom, grao, aberracao, vinheta ----------
-const addMat=fsMat(`uniform sampler2D t;uniform float k;varying vec2 vUv;void main(){gl_FragColor=vec4(texture2D(t,vUv).rgb*k,k);}`,{t:{value:null},k:{value:1}},{transparent:true,blending:THREE.CustomBlending,blendSrc:THREE.OneFactor,blendDst:THREE.OneFactor});
+const addMat=fsMat(`uniform sampler2D t;uniform float k;varying vec2 vUv;void main(){vec3 c=texture2D(t,vUv).rgb;if(!(c.r+c.g+c.b<1e6))c=vec3(0);gl_FragColor=vec4(c*k,k);}`,{t:{value:null},k:{value:1}},{transparent:true,blending:THREE.CustomBlending,blendSrc:THREE.OneFactor,blendDst:THREE.OneFactor});
 const dsMat=fsMat(`uniform sampler2D t;uniform vec2 px;varying vec2 vUv;void main(){vec3 s=vec3(0);for(int x=0;x<4;x++)for(int y=0;y<4;y++){vec3 c=texture2D(t,vUv+(vec2(x,y)-1.5)*px).rgb;float M=max(c.r,max(c.g,c.b)),m=min(c.r,min(c.g,c.b));s+=c*smoothstep(.16,.95,M)*(.16+.84*(M-m)/max(M,1e-3));}gl_FragColor=vec4(s/16.,1.);}`,{t:{value:null},px:{value:new THREE.Vector2()}});
 const blMat=fsMat(`uniform sampler2D t;uniform vec2 d;varying vec2 vUv;void main(){vec3 s=vec3(0);float w=0.;for(int i=-6;i<=6;i++){float f=float(i),g=exp(-f*f/14.);s+=g*texture2D(t,vUv+d*f).rgb;w+=g;}gl_FragColor=vec4(s/w,1.);}`,{t:{value:null},d:{value:new THREE.Vector2()}});
 // identidade: todo azul da cena vira o roxo da marca (#7A00FF); o verde do WhatsApp e os neutros ficam
