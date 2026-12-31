@@ -1,0 +1,7 @@
+numpy
+scipy
+# só para criar a voz sintética e sincronizar as palavras:
+onnxruntime
+phonemizer
+espeakng-loader
+faster-whisper

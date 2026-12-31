@@ -1,0 +1,20 @@
+{
+  "festa": {
+    "escuro": { "fundo": "#12030a", "brilho": "#b00f22", "luz": "#ff9a62", "destaque": "#ffc629", "texto": "#ffffff" },
+    "claro": { "fundo": "#fff8f2", "tom": "#ffb096", "luz": "#fffdf8", "destaque": "#e2101f", "vivo": "#ff5a43", "texto": "#22090f", "sombra": "#b8402f" },
+    "metal": "#ffc257",
+    "baloes": [ { "cor": "#e8111f", "peso": 5 }, { "cor": "#ffbe14", "peso": 2.4 }, { "cor": "#1463ff", "peso": 1.4 }, { "cor": "#ffc257", "metal": 1, "peso": 1.8 }, { "cor": "#fff4ea", "peso": 1.8 } ]
+  },
+  "noite-azul": {
+    "escuro": { "fundo": "#030816", "brilho": "#0f49b8", "luz": "#6fb4ff", "destaque": "#ffcf33", "texto": "#ffffff" },
+    "claro": { "fundo": "#f5faff", "tom": "#b5d6ff", "luz": "#ffffff", "destaque": "#1256e0", "vivo": "#45a0ff", "texto": "#07142b", "sombra": "#3f6cae" },
+    "metal": "#ffb23e",
+    "baloes": [ { "cor": "#1463ff", "peso": 5 }, { "cor": "#ffbe14", "peso": 2.4 }, { "cor": "#e8111f", "peso": 1.4 }, { "cor": "#ffb23e", "metal": 1, "peso": 1.8 }, { "cor": "#f4faff", "peso": 1.8 } ]
+  },
+  "rosa-ouro": {
+    "escuro": { "fundo": "#16040f", "brilho": "#b3266c", "luz": "#ffb0c8", "destaque": "#ffd08a", "texto": "#ffffff" },
+    "claro": { "fundo": "#fff8fa", "tom": "#ffc7dc", "luz": "#ffffff", "destaque": "#d81f70", "vivo": "#ff73a8", "texto": "#2a0a1c", "sombra": "#b34d7c" },
+    "metal": "#f2a384",
+    "baloes": [ { "cor": "#f05292", "peso": 5 }, { "cor": "#ffb3cd", "peso": 2.4 }, { "cor": "#8f3fd6", "peso": 1.2 }, { "cor": "#f2a384", "metal": 1, "peso": 2 }, { "cor": "#fff3f0", "peso": 2 } ]
+  }
+}

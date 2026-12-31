@@ -1,0 +1,28 @@
+{
+  "nome": "trindade",
+  "bpm": 120,
+  "tema": "festa",
+  "voz": { "narrador": "pf_dora", "velocidade": 1.12 },
+  "marca": {
+    "nome": "Trindade Balões",
+    "arroba": "@trindade_baloes",
+    "bio": "Decoração com balões|pra sua festa",
+    "logo": "../assets/avatar.jpg",
+    "feed": "../assets/grid.jpg",
+    "fotos": ["../assets/tbluey.jpg", "../assets/t19.jpg", "../assets/t27.jpg"]
+  },
+  "cenas": [
+    { "tipo": "gancho", "claro": true, "fala": "Festa sem balão?", "texto": "Festa sem|*balão?*" },
+    { "tipo": "impacto", "fala": "Nem é festa!", "texto": "Nem é|*festa!*" },
+    { "tipo": "marca", "fala": "A Trindade Balões resolve tudo!", "texto": "A Trindade Balões|resolve *tudo!*", "etiquetas": ["Arcos", "Números", "Colunas"] },
+    { "tipo": "produto", "claro": true, "objeto": "arco", "palavra": "Arcos", "pilula": "Do jeito da sua festa", "fala": "Arcos..." },
+    { "tipo": "produto", "objeto": "numeros", "valor": "15", "palavra": "Números", "pilula": "Do jeito da sua festa", "fala": "números..." },
+    { "tipo": "produto", "claro": true, "objeto": "coluna", "palavra": "Colunas", "pilula": "Do jeito da sua festa", "fala": "colunas..." },
+    { "tipo": "orbita", "valor": "15", "fala": "Do aniversário à inauguração, tudo sob medida!", "texto": "Do aniversário|à *inauguração,*", "texto2": "tudo *sob medida!*" },
+    { "tipo": "perfil", "claro": true, "fala": "Trabalho de verdade, feito à mão.", "texto": "Trabalho|*de verdade,*", "texto2": "feito|*à mão.*", "pilula": "trindade_baloes" },
+    { "tipo": "conversa", "claro": true, "fala": "Curtiu? Chama no direct...", "texto": "Curtiu?|Chama no *direct*", "mensagem": "Quero balões na festa!" },
+    { "tipo": "final", "fala": "e garante a sua data!", "texto": "Garante a sua *data!*", "contatos": [
+      { "texto": "@trindade_baloes", "icone": "arroba" },
+      { "texto": "Orçamento no direct", "icone": "envia" } ] }
+  ]
+}

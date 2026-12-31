@@ -2,6 +2,8 @@
 
 Vídeo vertical de 30 s (1080x1920) de Réveillon para o perfil @trindade_baloes: colagem editorial em preto e branco com vermelho como única cor de destaque.
 
+> **Novo:** a pasta [`estilo-3d/`](estilo-3d/README.md) tem um motor que gera outros vídeos a partir de um roteiro em JSON, com balões 3D e texto cinético.
+
 ## Como gerar o vídeo
 
 Precisa de Node, Playwright com Chromium, ffmpeg e Python 3 (`numpy`, `scipy`).

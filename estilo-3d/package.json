@@ -1,0 +1,18 @@
+{
+  "name": "trindade-estilo-3d",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Motor de videos curtos com baloes 3D e texto cinetico",
+  "scripts": {
+    "video": "node gerar.js roteiros/trindade.json",
+    "rascunho": "node gerar.js roteiros/trindade.json --rascunho",
+    "previa": "node gerar.js roteiros/trindade.json --previa"
+  },
+  "dependencies": {
+    "@fontsource-variable/fraunces": "6.0.3",
+    "@fontsource-variable/gabarito": "6.0.1",
+    "d3-contour": "4.0.3",
+    "delaunator": "5.1.0",
+    "three": "0.188.0"
+  }
+}

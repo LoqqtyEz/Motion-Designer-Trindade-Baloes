@@ -1,0 +1,17 @@
+{
+  "nome": "exemplo-curto",
+  "bpm": 120,
+  "tema": "rosa-ouro",
+  "marca": {
+    "nome": "Trindade Balões",
+    "arroba": "@trindade_baloes",
+    "logo": "../assets/avatar.jpg"
+  },
+  "cenas": [
+    { "tipo": "gancho", "claro": true, "texto": "Vai ter|*surpresa?*" },
+    { "tipo": "impacto", "objeto": "coracao", "texto": "Então|*capricha!*" },
+    { "tipo": "produto", "claro": true, "objeto": "buque", "palavra": "Buquês", "pilula": "Pra quem você ama", "y": 960 },
+    { "tipo": "produto", "objeto": "coracao", "palavra": "Amor", "pilula": "Pra quem você ama" },
+    { "tipo": "final", "duracao": 3, "texto": "Encomende o *seu!*", "contatos": [ { "texto": "@trindade_baloes", "icone": "arroba" } ] }
+  ]
+}
