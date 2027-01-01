@@ -62,11 +62,11 @@ cena(4.66,10.45,CLARO,e=>{
   }});
 
 // ======================================================= 3. VON RESTORFF (9.84 - 12.62): um mar de 2026, um unico 2027
-const ALVO3=[541,1141],R3=72;
+const ALVO3=[523,1145],R3=99;   // medidos no ultimo quadro 3D
 cena(9.84,12.62,AZUL,e=>{e.style.zIndex=-1;
   const c=tela(e,1),q3=quadros('ovos');$(`<div class=cheio style="z-index:2;background:linear-gradient(${AZUL} 0,rgba(11,21,51,.95) 26%,rgba(11,21,51,.78) 38%,rgba(11,21,51,0) 53%)"></div>`,e);
   const g=new Gema(e,20),L=[linha(e,{ps:[['Pra',w('4',0)],['ser',w('4',0)+.16],['ainda',w('4',1)]],tam:112,y:196,fora:12.24}),linha(e,{ps:[['melhor',w('4',2)-.10]],f:'i',tam:286,y:292,cor:GEMA,ac:'#FFE3B8',fora:12.26,passo:.034,mov:{0:'pula'}}),linha(e,{ps:[['que',w('4',3)],['2026.',w('4',4)-.06]],tam:150,y:604,fora:12.28})];
-  return async t=>{const f=cl(Math.floor((t-9.85)*30+1e-4),0,69),i=await q3(c,f),q=P(t,12.24,.34),z=1+Math.pow(q,2.6)*17;
+  return async t=>{const f=cl(Math.floor((t-9.85)*30+1e-4),0,69),i=await q3(c,f),q=P(t,12.24,.34),z=1+Math.pow(q,2.6)*(1297/R3-1);
     const G=c.g;G.setTransform(1,0,0,1,0,0);if(i){const[ax,ay]=ALVO3,tx=mix(0,540-ax,ioC(q)),ty=mix(0,960-ay,ioC(q));G.imageSmoothingQuality='high';G.setTransform(z,0,0,z,ax+tx-ax*z,ay+ty-ay*z);G.drawImage(i,0,0,1080,1920);g.set(ax+tx,ay+ty,R3*z,{o:P(q,.28,.2)})}
     L.forEach(l=>l.tick(t))}});
 
