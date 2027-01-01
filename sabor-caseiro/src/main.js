@@ -15,7 +15,7 @@ cena(0,4.70,LARANJA,e=>{
   const ano=linha(e,{ps:[['Ano',0],['bom...',0]],tam:178,y:194,ja:1});
   const l1=linha(e,{ps:[['Ano',w('1b',0)-.06],['bom',w('1b',0)-.02],['a',w('1b',0)+.04],['gente',w('1b',0)+.10],['faz',w('1b',1)]],tam:98,y:204,ac:'#FFE3B8',fora:3.10});
   const l2=linha(e,{ps:[['do',w('1b',2)],['zero.',w('1b',3)-.14]],f:'i',tam:214,y:292,ac:'#FFE3B8',fora:3.12,passo:.026,mov:{1:'cai'}});
-  const l3=linha(e,{ps:[['Feliz',w('2',0)]],tam:112,y:204,fora:4.34,cor:AZUL,ac:'#FFFFFF'});
+  const l3=linha(e,{ps:[['Feliz',w('2',0)+.05]],tam:112,y:204,fora:4.34,cor:AZUL,ac:'#FFFFFF'});
   const l4=linha(e,{ps:[['ano',w('2',1)],['novo!',w('2',2)]],f:'i',tam:194,y:304,ac:'#FFE3B8',fora:4.36,passo:.026});
   return async t=>{
     let f=Math.floor(t*30+1e-4),z=1;if(f>94&&f<126)f=94;if(t>3.13)z=1+.030*ioC(P(t,3.13,1.3));
@@ -109,13 +109,13 @@ cena(12.56,20.08,AZUL,e=>{
 const PR=[540,1130],U=400/1.4;
 // PULL BACK + MATCH CUT: uma unica camera leva o prato (raio 400) ate virar a placa com a logo (raio rA) e depois a marca do fechamento
 const av=[540,436],rA=236,sobe=t=>ioX(P(t,26.34,.52)),recuo=t=>{const c=sobe(t),L0=[540,mix(900,560,c)],RL=mix(380,232,c),a=ioX(P(t,21.70,.50)),b=ioX(P(t,24.80,.46));return{a,b,L0,RL,K:mix(mix(400/rA,1,a),RL/rA,b),x:mix(mix(540,av[0],a),L0[0],b),y:mix(mix(1130,av[1],a),L0[1],b),der:Math.sin((t-22)*.9)*5*(1-b)*a,rot:-7*Math.sin(Math.PI*ioC(P(t,21.72,1.1)))}};
-cena(19.74,22.20,'transparent',e=>{e.style.zIndex=1;
+cena(19.71,22.20,'transparent',e=>{e.style.zIndex=1;
   const fd=$(`<div class=cheio style="background:${LARANJA};z-index:1"></div>`,e),sh=$('<div class=abs style="left:-400px;top:-400px;width:800px;height:800px;border-radius:50%;background:rgba(110,36,0,.55);filter:blur(30px);z-index:2"></div>',e),mesa=$('<div class=abs style="left:0;top:0;width:0;height:0;z-index:5"></div>',e);
   const W=U*3,pr=img(mesa,Pc('prato'),W,1),ps=[['pf_arroz',-.44,-.34,20.06,-25,.98],['pf_feijao',.46,-.26,20.21,15,.98],['pf_salada',-.34,.50,20.36,8,.92],['pf_clara',.44,.42,20.51,-40,.96]].map(([n,x,y,t0,r,s],i)=>({e:img(mesa,Pc(n),W,3+i),x:x*U,y:-y*U,t0,r,s})),g=new Gema(mesa,12);
   const ga=img(e,Pc('garfo'),W,4,'filter:drop-shadow(8px 14px 9px rgba(110,36,0,.5))'),fa=img(e,Pc('faca'),W,4,'filter:drop-shadow(8px 14px 9px rgba(110,36,0,.5))');ga.dataset.f=fa.dataset.f='drop-shadow(8px 14px 9px rgba(110,36,0,.5))';
   const L=[linha(e,{ps:[['E',w('7',0)],['vem',w('7',0)+.06],['almoçar',w('7',1)]],tam:132,y:204,cor:AZUL,ac:'#FFFFFF',fora:21.60}),linha(e,{ps:[['com',w('7',2)],['a',w('7',3)-.06],['gente!',20.98]],f:'i',tam:166,y:346,ac:'#FFE3B8',fora:21.62,passo:.026,mov:{2:'bloco'}})];
   const vd=vidro(e,{x:215,y:1452,w:650,h:136,forca:96,desfoque:3,tinta:'rgba(255,255,255,.16)',html:`<span style="font-size:57px;color:${AZUL}">segunda a sábado</span>`});
-  return async t=>{const so=oX(P(t,19.76,.28)),pu=ioX(P(t,19.80,.42)),r=mix(1750,400,pu)/400,y=mix(3900,mix(960,PR[1],pu),so),jo=ps.reduce((a,p)=>a+treme(t-p.t0-.15,5,11)*.012,0)+treme(t-20.99,5,10)*.02,cm=recuo(t),vai=t>21.70,cz=vai?cm.K*rA/400:1;
+  return async t=>{const so=1-(1-P(t,19.72,.26))**2,pu=ioX(P(t,19.80,.42)),r=mix(1750,400,pu)/400,y=mix(3900,mix(960,PR[1],pu),so),jo=ps.reduce((a,p)=>a+treme(t-p.t0-.15,5,11)*.012,0)+treme(t-20.99,5,10)*.02,cm=recuo(t),vai=t>21.70,cz=vai?cm.K*rA/400:1;
     fd.style.opacity=t>19.95?1:0;
     // a cena inteira se fecha em circulo ate sobrar so o prato, que ja e a foto do perfil
     e.style.clipPath=vai?`circle(${mix(1500,400*cz,ioX(P(t,21.68,.46)))}px at ${cm.x}px ${cm.y+cm.der}px)`:'none';

@@ -19,7 +19,7 @@ export function linha(p,{ps,f='s',tam,y,x=540,al='c',cor:c='#FFFFFF',ac=GEMA,for
   {document.body.append(e);e.style.visibility='hidden';const w=e.getBoundingClientRect().width;e.style.visibility='';p.append(e);if(w>930)console.log('LARGO',Math.round(w),tam,ps.map(a=>a[0]).join(' '))}
   return{e,L,tick(t,g={}){const v=t>=ps[0][1]-.05&&t<fora+N*.014+.34;e.style.display=v||ja?'block':'none';if(!v&&!ja)return;
     e.style.transform=`translate(calc(${tx} + ${g.x||0}px),${g.y||0}px) rotate(${g.r||0}deg) scale(${g.sx??g.s??1},${g.sy??g.s??1})`;e.style.opacity=g.o??1;
-    for(const l of L){const q=ja?1:P(t,l.t-.05,dur),a=oX(q),k=P(t,l.t+.10,.5),u=P(t,fora+l.n*.012,.3),w=iC(u),h=g.h?g.h(l,N):{x:0,y:0,r:0};
+    for(const l of L){const q=ja?1:P(t,l.t-.05,dur),a=oX(q),k=P(t,l.t+.10,.5),u=P(t,fora+l.n*Math.min(.012,.13/N),.3),w=iC(u),h=g.h?g.h(l,N):{x:0,y:0,r:0};
       let X=(1-a)*.10*tam+h.x,Y=(1-a)*.62*tam+h.y,R=(1-a)*(f=='i'?16:22)+h.r,B=(1-a)*.16*tam,O=cl(q*3.2);
       let SX=1,SY=1;
       if(l.m=='cai'){const a=t-l.t-.17,e=a>0?treme(a+.04,4,9)*.5:0,c=iQ(P(t,l.t-.05,.22));Y=-(1-c)*1.5*tam;X=0;R=(1-c)*(l.n%2?9:-9);B=0;O=t>l.t-.05?1:0;SY=c<1?1.16:1-e;SX=c<1?.92:1+e*.6}
@@ -46,7 +46,7 @@ export function fogo(g,t,t0,x,y,R,cores,seed,N=84,vida=1.7){const q=t-t0;
     const[hx,hy]=pos(a,v,q);g.globalAlpha=f*cint;g.fillStyle='#FFF4D8';g.beginPath();g.arc(hx,hy,3.3*R/420,0,7);g.fill()}}
 // ---- cascas de ovo: cacos com sombra, em arcos
 export function cacos(g,t,t0,{n=26,x=540,y=620,v=1500,seed=1}={}){const q=t-t0;if(q<0||q>2.2)return;const r=rng(seed);
-  for(let i=0;i<n;i++){const a=-Math.PI/2+(r()-.5)*Math.PI*1.25,s=v*(.5+.7*r()),d=1.5+r(),e=(1-Math.exp(-d*q))/d,X=x+(r()-.5)*300+Math.cos(a)*s*e,Y=y+Math.sin(a)*s*e+900*q*q,R0=13+r()*25,ro=r()*6.28+q*(r()-.5)*13,fl=Math.cos(q*(4+r()*6)+r()*6),k=5+(i%2),P0=[...Array(k)].map((_,j)=>{const b=(j+r()*.55)/k*6.283,m=R0*(.66+.5*r());return[Math.cos(b)*m,Math.sin(b)*m]});
+  for(let i=0;i<n;i++){const a=-Math.PI/2+(r()-.5)*Math.PI*1.25,s=v*(.5+.7*r()),d=1.5+r(),e=(1-Math.exp(-d*q))/d,X=x+(r()-.5)*300+Math.cos(a)*s*e,Y=y+(r()-.5)*190+Math.sin(a)*s*e+900*q*q,R0=(13+r()*25)*Math.min(1,q/.13),ro=r()*6.28+q*(r()-.5)*13,fl=Math.cos(q*(4+r()*6)+r()*6),k=5+(i%2),P0=[...Array(k)].map((_,j)=>{const b=(j+r()*.55)/k*6.283,m=R0*(.66+.5*r());return[Math.cos(b)*m,Math.sin(b)*m]});
     const des=(ox,oy,c)=>{g.save();g.translate(X+ox,Y+oy);g.rotate(ro);g.scale(1,Math.max(.12,Math.abs(fl)));g.fillStyle=c;g.beginPath();P0.forEach((p,j)=>g[j?'lineTo':'moveTo'](p[0],p[1]));g.closePath();g.fill();g.restore()};
     des(9,15,'rgba(110,40,0,.28)');des(0,0,fl>0?'#FFEBDA':'#E8B795');if(fl>0)des(-1.5,-2,'#FFF6EC')}}
 // ---- apaga parte do que foi desenhado atras de um texto (caixa de borda macia)
