@@ -1,0 +1,10 @@
+// node render.js quadro t1,t2,...   -> previa/*.jpg      |      node render.js video [pasta] [subquadros] -> quadros para montar.sh
+const {chromium}=require('playwright'),http=require('http'),fs=require('fs'),p=require('path');
+const [modo,arg,sub]=process.argv.slice(2),DUR=30.5,FPS=30,mt={'.js':'text/javascript','.html':'text/html','.png':'image/png','.jpg':'image/jpeg','.json':'application/json','.ttf':'font/ttf'};
+const srv=http.createServer((q,r)=>{const f=p.join(__dirname,decodeURI(q.url.split('?')[0]));fs.readFile(f,(e,d)=>{if(e){r.statusCode=404;return r.end()}r.setHeader('content-type',mt[p.extname(f)]||'');r.setHeader('cache-control','max-age=3600');r.end(d)})}).listen(0,async()=>{
+  const b=await chromium.launch(),nova=async()=>{const g=await b.newPage({viewport:{width:1080,height:1920}});g.on('console',m=>console.log(m.text()));g.on('pageerror',m=>console.log('ERRO',m.stack));await g.goto(`http://localhost:${srv.address().port}/src/index.html`);await g.waitForFunction('window.pronto',null,{timeout:90000});return g};
+  if(modo=='quadro'){const out=process.env.OUT||p.join(__dirname,'previa');fs.mkdirSync(out,{recursive:true});const g=await nova();for(const t of arg.split(',')){await g.evaluate(t=>seek(t),+t);await g.screenshot({path:`${out}/${(+t).toFixed(2).padStart(5,'0')}.jpg`,type:'jpeg',quality:86})}}
+  else{const S=+(sub||8),out=arg;fs.mkdirSync(out,{recursive:true});const N=Math.round(DUR*FPS);let n=0;const T0=Date.now();await Promise.all([0,1,2,3].map(async()=>{const g=await nova();while(n<N){const i=n++;for(let s=0;s<S;s++){const f=`${out}/${String(i*S+s).padStart(5,'0')}.jpg`;if(fs.existsSync(f))continue;
+      // obturador de 180 graus: S subquadros em meio quadro = MOTION BLUR
+      await g.evaluate(t=>seek(t),i/FPS+s/(S*FPS*2)+1e-4);await g.screenshot({path:f,type:'jpeg',quality:95})}if(i%60==0)console.log('quadro',i,Math.round((Date.now()-T0)/1000)+'s')}}));console.log('pronto',Math.round((Date.now()-T0)/1000)+'s')}
+  await b.close();process.exit()})

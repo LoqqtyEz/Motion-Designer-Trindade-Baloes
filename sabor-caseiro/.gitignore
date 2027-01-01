@@ -1,0 +1,10 @@
+quadros*/
+!assets/quadros3d/
+assets/quadros3d/gancho/
+assets/quadros3d/ovos/
+previa*/
+saida/
+audio/*.npy
+audio/v48.wav
+audio/mix*.wav
+__pycache__/
